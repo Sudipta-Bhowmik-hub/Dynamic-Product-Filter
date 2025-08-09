@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Categories - Dropdown</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f9f9f9;
+        text-align: center;
+    }
+    .container {
+        max-width: 600px;
+        width: 90%;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+        margin-bottom: 5px;
+        font-size: 24px;
+    }
+    h3 {
+        margin-top: 0;
+        color: #555;
+    }
+    select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: #eee;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+        width: 100%;
+    }
+    select:focus {
+        outline: none;
+        border-color: #888;
+    }
+    .products {
+        margin-top: 20px;
+    }
+    .product {
+        background: #f0f0f0;
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome, dear user !!!</h1>
+    <h3>We're glad to have you here</h3>
+    <h4>Your journey starts here — Choose, explore, and discover what you love.</h4>
+
+    <!-- Dropdown Menu -->
+    <select id="categorySelect">
+        <option value="">-- Select a category --</option>
+    </select>
+
+    <!-- Products List -->
+    <div class="products" id="products"></div>
+</div>
+
+<script>
+    const categoryData = {
+        "Women section": ["Kurtis", "Sarees", "Lehenga", "Western wear"],
+        "Men section": ["T-shirt", "Jeans", "Cargos", "Shirts"],
+        "Kids and toys": ["Baby gears", "Baby cars", "Soft toy", "Toys", "Games"],
+        "Home and kitchen": ["Covers", "Key holders", "Storage and organizers", "Kitchen tools"],
+        "Beauty and health": ["Lipstick", "Eye shadow", "Face makeup", "Brushes", "Body lotion", "Hair oil", "Shampoo"],
+        "Jewellery": ["Earrings", "Necklaces", "Bangles"],
+        "Bags": ["Side bag", "Hand bag"],
+        "Footwear": ["Flip flop", "Casual shoes", "Formal shoes"],
+        "Electronics": ["Neckband", "Speakers", "Bluetooth earbuds", "Wired headphone"],
+        "Watches": ["Analog watches", "Digital watches", "Sport watches"],
+        "Sports and fitness": ["Skipping ropes", "Hand grip", "Yoga", "Football", "Skating"],
+        "Books": ["Children's books", "Novels", "Competitive exam prep books", "Reference books"]
+    };
+
+    const categorySelect = document.getElementById('categorySelect');
+    const productsContainer = document.getElementById('products');
+
+    // Populate dropdown
+    Object.keys(categoryData).forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        categorySelect.appendChild(option);
+    });
+
+    // Display products on selection
+    categorySelect.addEventListener('change', () => {
+        const selectedCategory = categorySelect.value;
+        productsContainer.innerHTML = "";
+        if (selectedCategory && categoryData[selectedCategory]) {
+            categoryData[selectedCategory].forEach(product => {
+                const div = document.createElement('div');
+                div.classList.add('product');
+                div.textContent = product;
+                productsContainer.appendChild(div);
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
